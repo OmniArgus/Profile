@@ -90,7 +90,7 @@ export default function Hero() {
             </div>
             <p className="hero-tag">{profile.blurb}</p>
             <div className="cta-row">
-              <a className="btn btn-primary" href={`mailto:${profile.email}`}>
+              <a className="btn btn-primary" href="#contact">
                 ▸ Request an audit
               </a>
               <a

@@ -1,10 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static HTML export — drop the `out/` folder onto any static host
-  // (Netlify, Vercel, GitHub Pages, Cloudflare Pages, S3, etc.)
-  output: "export",
+  // NOTE: This app uses API routes (server-side) for Didit verification, so it
+  // can no longer be a pure static export. Deploy it as a normal Next.js app
+  // (Vercel runs the API routes as serverless functions automatically).
+  reactStrictMode: true,
   images: { unoptimized: true },
-  trailingSlash: true,
 };
 
 export default nextConfig;

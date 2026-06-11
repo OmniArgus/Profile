@@ -2,6 +2,7 @@ import { profile } from "@/lib/profile";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
+import ContactGate from "@/components/ContactGate";
 
 export default function Page() {
   return (
@@ -93,74 +94,28 @@ export default function Page() {
                 className="about-text"
                 style={{ marginBottom: 28 }}
               >
-                Have a contract that needs eyes before it goes live? Reach out —
-                I usually respond within 24 hours.
+                Have a contract that needs eyes before it goes live? Send a
+                message below. To keep this inbox clean, I only take messages
+                from identity-verified contacts — you&apos;ll do a one-minute
+                check before it reaches me.
               </p>
             </Reveal>
-            <div className="contact-grid">
-              <Reveal>
+            <Reveal>
+              <ContactGate />
+            </Reveal>
+            <Reveal delay={120}>
+              <p className="out" style={{ marginTop: 22 }}>
+                Prefer the public square? Find me on{" "}
                 <a
-                  className="contact-card"
-                  href={`mailto:${profile.email}`}
-                >
-                  <span className="contact-ico">@</span>
-                  <span>
-                    <span className="k">Email</span>
-                    <br />
-                    <span className="v">{profile.email}</span>
-                  </span>
-                </a>
-              </Reveal>
-              <Reveal delay={80}>
-                <a
-                  className="contact-card"
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className="contact-ico">{"</>"}</span>
-                  <span>
-                    <span className="k">GitHub</span>
-                    <br />
-                    <span className="v">@{profile.githubHandle}</span>
-                  </span>
+                  GitHub @{profile.githubHandle}
                 </a>
-              </Reveal>
-              {profile.twitter ? (
-                <Reveal delay={160}>
-                  <a
-                    className="contact-card"
-                    href={profile.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="contact-ico">x</span>
-                    <span>
-                      <span className="k">X / Twitter</span>
-                      <br />
-                      <span className="v">@{profile.twitterHandle}</span>
-                    </span>
-                  </a>
-                </Reveal>
-              ) : null}
-              {profile.telegram ? (
-                <Reveal delay={240}>
-                  <a
-                    className="contact-card"
-                    href={profile.telegram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="contact-ico">✈</span>
-                    <span>
-                      <span className="k">Telegram</span>
-                      <br />
-                      <span className="v">@{profile.telegramHandle}</span>
-                    </span>
-                  </a>
-                </Reveal>
-              ) : null}
-            </div>
+                .
+              </p>
+            </Reveal>
           </div>
         </section>
       </main>
